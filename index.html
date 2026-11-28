@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Physics Learn with Lablu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            background-color: #f4f7f6;
+            color: #333;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* সুসজ্জিত হেডার ডিজাইন */
+        header {
+            background-color: #ffffff;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 10px;
+            width: 100%;
+        }
+
+        header .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0056b3;
+            white-space: nowrap;
+            cursor: pointer;
+            letter-spacing: -0.3px;
+            user-select: none;
+        }
+
+        header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Admin Toggle Button - ভিজিটরদের জন্য লুকানো */
+        .admin-toggle-btn {
+            display: none;
+            background-color: #f0f4f8;
+            color: #334e68;
+            border: 1px solid #bcccdc;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        body.is-admin-auth .admin-toggle-btn {
+            display: inline-flex;
+        }
+
+        .admin-toggle-btn.active {
+            background-color: #d93025;
+            color: white;
+            border-color: #d93025;
+            box-shadow: 0 2px 6px rgba(217, 48, 37, 0.3);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d1d9e0;
+            border-radius: 20px;
+            padding: 5px 12px;
+            background-color: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #0056b3;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            padding: 2px 4px;
+            font-size: 14px;
+            width: 150px;
+            color: #333;
+        }
+
+        .search-box button {
+            font-size: 15px;
+            cursor: pointer;
+            color: #0056b3;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            flex-shrink: 0;
+            margin-left: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background-color: #0056b3;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        header nav ul li {
+            margin-left: 20px;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: #0056b3;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 14px;
+                gap: 8px;
+            }
+
+            header .logo {
+                font-size: 18px;
+                order: 1;
+            }
+
+            header .header-actions {
+                order: 2;
+                margin-left: auto;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-search-wrapper {
+                order: 3;
+                width: 100%;
+                margin-top: 2px;
+            }
+
+            .search-box {
+                width: 100%;
+                padding: 6px 14px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            header nav {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 220px;
+                background-color: #ffffff;
+                box-shadow: -2px 8px 20px rgba(0,0,0,0.12);
+                border-radius: 0 0 0 12px;
+                overflow: hidden;
+                max-height: 0;
+                transition: max-height 0.3s ease-out;
+                border-top: 1px solid #f0f0f0;
+            }
+
+            header nav.active {
+                max-height: 300px;
+            }
+
+            header nav ul {
+                flex-direction: column;
+                padding: 8px 0;
+            }
+
+            header nav ul li {
+                margin: 0;
+                border-bottom: 1px solid #f4f4f4;
+            }
+
+            header nav ul li:last-child {
+                border-bottom: none;
+            }
+
+            header nav ul li a {
+                display: block;
+                padding: 12px 20px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-search-wrapper {
+                margin-left: auto;
+                margin-right: 10px;
+            }
+        }
+
+        /* Admin Banner */
+        #admin-toolbar {
+            display: none;
+            background-color: #fff8e1;
+            border-bottom: 1px solid #ffe082;
+            color: #795548;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 13px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .publish-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .backup-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logout-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0056b3, #00a8ff);
+            color: white;
+            padding: 45px 18px;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 26px; margin-bottom: 8px; line-height: 1.3; }
+        .hero p { font-size: 14px; opacity: 0.95; max-width: 500px; margin: 0 auto; }
+
+        @media (min-width: 769px) {
+            .hero { padding: 60px 20px; }
+            .hero h1 { font-size: 34px; }
+            .hero p { font-size: 16px; }
+        }
+
+        main {
+            padding: 30px 16px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #222;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 45px;
+            height: 3px;
+            background: #0056b3;
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ebook-card-footer {
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .ebook-card-footer h3 {
+            font-size: 16px;
+            color: #0056b3;
+            line-height: 1.3;
+        }
+
+        .open-book-btn {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .video-card { text-align: center; cursor: pointer; }
+        .video-card img { height: 180px; }
+        .video-card h3 { padding: 15px; font-size: 17px; color: #0056b3; }
+
+        /* Book Detail View */
+        #book-detail-view {
+            display: none;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .detail-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 14px 16px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .back-btn {
+            background-color: #eef5fc;
+            color: #0056b3;
+            border: 1px solid #b8d4f5;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .detail-book-title-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .detail-book-title {
+            font-size: 17px;
+            color: #0056b3;
+            font-weight: 700;
+        }
+
+        .resources-section {
+            background-color: #ffffff;
+            background-image: linear-gradient(#f3f6fa 1px, transparent 1px), linear-gradient(90deg, #f3f6fa 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border: 1px solid #e1e8ed;
+        }
+
+        .resource-header {
+            border-left: 4px solid #0056b3;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            background: #ffffff;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .resource-header h4 { font-size: 18px; color: #0056b3; margin-bottom: 4px; }
+        .resource-header p { font-size: 12px; color: #666; }
+
+        .resource-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .res-card {
+            background: #ffffff;
+            border: 1px solid #d8e2ec;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .res-card:hover {
+            transform: translateY(-2px);
+            border-color: #0056b3;
+        }
+
+        .res-card-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .res-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .res-icon {
+            width: 42px;
+            height: 42px;
+            background: #eef5fc;
+            color: #0056b3;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .res-text h5 { font-size: 15px; color: #1a202c; margin-bottom: 2px; }
+        .res-text span { font-size: 12px; color: #666; display: block; line-height: 1.3; }
+
+        .content-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #e6f4ea;
+            color: #137333;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .edit-content-btn {
+            display: none;
+            width: 100%;
+            background-color: #fff8e1;
+            color: #b06000;
+            border: 1px dashed #f9ab00;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        body.admin-mode .edit-content-btn {
+            display: block;
+        }
+
+        /* Chapter Dropdown */
+        .chapter-menu-wrapper { position: relative; }
+        .header-chapter-btn {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .chapter-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 270px;
+            max-width: 88vw;
+            max-height: 60vh;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            border: 1px solid #d8e2ec;
+            overflow: hidden;
+            flex-direction: column;
+            z-index: 1200;
+        }
+
+        .chapter-dropdown-menu.open { display: flex; }
+
+        .dropdown-menu-header {
+            background: #0056b3;
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .dropdown-menu-close {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .chapter-dropdown-list {
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dropdown-chapter-item {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+
+        .dropdown-chapter-item.active {
+            background: #0056b3;
+            color: #ffffff;
+        }
+
+        .dropdown-chapter-item .d-ch-num { font-size: 12px; font-weight: 700; color: #0056b3; display: block; }
+        .dropdown-chapter-item.active .d-ch-num { color: #cce4ff; }
+        .dropdown-chapter-item .d-ch-name { font-size: 14px; font-weight: 600; }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            max-height: 85vh;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .modal-header {
+            background: #0056b3;
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 { font-size: 16px; }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 18px;
+            overflow-y: auto;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .editor-toolbar button {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 5px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .editor-area {
+            width: 100%;
+            min-height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-save {
+            background: #0056b3;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .reader-content-display { white-space: pre-wrap; }
+
+        /* PIN Login Modal */
+        .pin-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 6px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 10px;
+            outline: none;
+        }
+
+        .pin-input:focus {
+            border-color: #0056b3;
+        }
+
+        footer {
+            background-color: #222;
+            color: #ddd;
+            text-align: center;
+            padding: 20px 16px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- লোগোতে ৫ বার ক্লিক করলে সিক্রেট অ্যাডমিন লগইন ওপেন হবে -->
+        <div class="logo" id="brand-logo" onclick="handleLogoTap()">Physics Learn</div>
+        
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#" onclick="showHome()">হোম</a></li>
+                <li><a href="#ebook-section" onclick="showHome()">ই-বুক</a></li>
+                <li><a href="#video-section" onclick="showHome()">কোর্সসমূহ</a></li>
+            </ul>
+        </nav>
+
+        <div class="mobile-search-wrapper">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="অধ্যায় বা টপিক খুঁজুন...">
+                <button id="search-btn">🔍</button>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <!-- ভিজিটরদের কাছে এটি লুকানো থাকবে -->
+            <button class="admin-toggle-btn" id="admin-toggle-btn" onclick="toggleAdminMode()">
+                ⚙️ অ্যাডমিন
+            </button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Admin Toolbar -->
+    <div id="admin-toolbar">
+        <span>🛠️ <strong>অ্যাডমিন প্যানেল:</strong></span>
+        <button class="publish-btn" onclick="downloadPublishedHTML()">🚀 পাবলিশ কোড ডাউনলোড</button>
+        <button class="backup-btn" onclick="exportData()">📥 ব্যাকআপ (JSON)</button>
+        <button class="logout-btn" onclick="logoutAdmin()">🔒 লগআউট</button>
+    </div>
+
+    <div id="home-view">
+        <section class="hero">
+            <h1>পদার্থবিজ্ঞান শিখুন সহজে</h1>
+            <p>এসএসসি, এইচএসসি এবং অ্যাডমিশন শিক্ষার্থীদের জন্য সম্পূর্ণ গাইডলাইন</p>
+        </section>
+
+        <main>
+            <section id="ebook-section">
+                <h2 class="section-title">ই-বুক সেকশন</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x450.png?text=SSC+Physics+Cover" alt="SSC Physics">
+                        <div class="ebook-card-footer">
+                            <h3>এসএসসি পদার্থবিজ্ঞান</h3>
+                            <button class="open-book-btn" onclick="openBook('ssc')">ওপেন বুক</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x450.png?text=HSC+Physics+Paper+1+Cover" alt="HSC Physics 1st Paper">
+                        <div class="ebook-card-footer">
+                            <h3>এইচএসসি পদার্থবিজ্ঞান ১ম পত্র</h3>
+                            <button class="open-book-btn" onclick="openBook('hsc1')">ওপেন বুক</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x450.png?text=HSC+Physics+Paper+2+Cover" alt="HSC Physics 2nd Paper">
+                        <div class="ebook-card-footer">
+                            <h3>এইচএসসি পদার্থবিজ্ঞান ২য় পত্র</h3>
+                            <button class="open-book-btn" onclick="openBook('hsc2')">ওপেন বুক</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x450.png?text=Admission+Physics+Cover" alt="Admission Physics">
+                        <div class="ebook-card-footer">
+                            <h3>অ্যাডমিশন ফিজিক্স</h3>
+                            <button class="open-book-btn" onclick="openBook('admission')">ওপেন বুক</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <section id="video-section">
+                <h2 class="section-title">ভিডিও কোর্স সেকশন</h2>
+                <div class="card-grid">
+                    <a href="#" class="card video-card">
+                        <img src="https://via.placeholder.com/400x225.png?text=SSC+Physics+Video+Course" alt="SSC Physics Course">
+                        <h3>এসএসসি পদার্থবিজ্ঞান ফুল কোর্স</h3>
+                    </a>
+                    <a href="#" class="card video-card">
+                        <img src="https://via.placeholder.com/400x225.png?text=HSC+Physics+Video+Course" alt="HSC Physics Course">
+                        <h3>এইচএসসি পদার্থবিজ্ঞান একাডেমিক কোর্স</h3>
+                    </a>
+                    <a href="#" class="card video-card">
+                        <img src="https://via.placeholder.com/400x225.png?text=Admission+Physics+Video+Course" alt="Admission Physics Course">
+                        <h3>অ্যাডমিশন ফিজিক্স ক্র্যাশ কোর্স</h3>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Book Detail View -->
+    <div id="book-detail-view">
+        <div class="detail-top-bar">
+            <button class="back-btn" onclick="showHome()">← ফিরে যান</button>
+            
+            <div class="detail-book-title-area">
+                <div class="detail-book-title" id="detail-book-title">বইয়ের নাম</div>
+                
+                <div class="chapter-menu-wrapper">
+                    <button class="header-chapter-btn" onclick="toggleChapterDropdown()">
+                        <span>📚 অধ্যায়সমূহ</span>
+                    </button>
+                    <div class="chapter-dropdown-menu" id="chapter-dropdown-menu">
+                        <div class="dropdown-menu-header">
+                            <span>অধ্যায় নির্বাচন করুন</span>
+                            <button class="dropdown-menu-close" onclick="toggleChapterDropdown(false)">✕</button>
+                        </div>
+                        <div class="chapter-dropdown-list" id="chapter-dropdown-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="resources-section">
+            <div class="resource-header">
+                <h4 id="active-chapter-title">অধ্যায় ০১: রিসোর্সসমূহ</h4>
+                <p>পড়ার জন্য যেকোনো কার্ডে ক্লিক করুন</p>
+            </div>
+            <div class="resource-cards-grid" id="chapter-resources-grid"></div>
+        </section>
+    </div>
+
+    <!-- Secret Admin PIN Modal -->
+    <div class="modal-overlay" id="pin-modal">
+        <div class="modal-box" style="max-width: 360px;">
+            <div class="modal-header">
+                <h3>🔐 অ্যাডমিন ভেরিফিকেশন</h3>
+                <button class="modal-close" onclick="closeModal('pin-modal')">✕</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p style="font-size: 14px; color: #555;">অ্যাডমিন প্যানেল চালু করতে আপনার গোপন পিন দিন:</p>
+                <input type="password" id="admin-pin-input" class="pin-input" maxlength="6" placeholder="••••" onkeyup="if(event.key==='Enter') verifyAdminPin()">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('pin-modal')">বাতিল</button>
+                <button class="btn-save" onclick="verifyAdminPin()">প্রবেশ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Reader Modal -->
+    <div class="modal-overlay" id="reader-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="reader-title">শিরোনাম</h3>
+                <button class="modal-close" onclick="closeModal('reader-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="reader-content" class="reader-content-display"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('reader-modal')">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Editor Modal -->
+    <div class="modal-overlay" id="editor-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="editor-title">কনটেন্ট লিখুন</h3>
+                <button class="modal-close" onclick="closeModal('editor-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-toolbar">
+                    <button type="button" onclick="formatDoc('bold')"><b>B</b> বোল্ড</button>
+                    <button type="button" onclick="formatDoc('italic')"><i>I</i> ইটালিক</button>
+                    <button type="button" onclick="formatDoc('underline')"><u>U</u> আন্ডারলাইন</button>
+                    <button type="button" onclick="formatDoc('insertUnorderedList')">• তালিকা</button>
+                    <button type="button" onclick="insertFormula()">∑ সূত্র</button>
+                </div>
+                <div id="rich-editor" class="editor-area" contenteditable="true" placeholder="এখানে আপনার নোটস, থিওরি বা প্রশ্ন লিখুন..."></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('editor-modal')">বাতিল</button>
+                <button class="btn-save" onclick="saveContent()">💾 সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; ২০২৬ Physics Learn with Lablu. সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <script id="embedded-data-script">
+        // পাবলিশ করা সব কনটেন্ট এখানে জমা থাকবে যাতে সব ভিজিটর দেখতে পায়
+        const PUBLISHED_CONTENTS = {};
+    </script>
+
+    <script>
+        // আপনার গোপন অ্যাডমিন পিন: 2026
+        const SECRET_ADMIN_PIN = "2026";
+
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburgerBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function handleLogoTap() {
+            showHome();
+            if (localStorage.getItem('isLabluAdminAuth') === 'true') return;
+
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('pin-modal').classList.add('open');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function verifyAdminPin() {
+            const enteredPin = document.getElementById('admin-pin-input').value;
+            if (enteredPin === SECRET_ADMIN_PIN) {
+                localStorage.setItem('isLabluAdminAuth', 'true');
+                document.body.classList.add('is-admin-auth');
+                closeModal('pin-modal');
+                toggleAdminMode(true);
+                alert('✅ স্বাগতম! অ্যাডমিন অ্যাক্সেস চালু হয়েছে।');
+            } else {
+                alert('❌ ভুল পিন! আবার চেষ্টা করুন।');
+                document.getElementById('admin-pin-input').value = '';
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('isLabluAdminAuth');
+            document.body.classList.remove('is-admin-auth');
+            toggleAdminMode(false);
+            alert('🔒 অ্যাডমিন প্যানেল লুকানো হয়েছে।');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLabluAdminAuth') === 'true') {
+                document.body.classList.add('is-admin-auth');
+            } else if (window.location.search.includes('admin=1')) {
+                openPinModal();
+            }
+        });
+
+        const booksData = {
+            ssc: {
+                title: "এসএসসি পদার্থবিজ্ঞান",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "ভৌত রাশি ও পরিমাপ" },
+                    { num: "অধ্যায় ০২", name: "গতি" },
+                    { num: "অধ্যায় ০৩", name: "বল" },
+                    { num: "অধ্যায় ০৪", name: "কাজ, ক্ষমতা ও শক্তি" },
+                    { num: "অধ্যায় ০৫", name: "পদার্থের অবস্থা ও চাপ" },
+                    { num: "অধ্যায় ০৬", name: "বস্তুর ওপর তাপের প্রভাব" },
+                    { num: "অধ্যায় ০৭", name: "তরঙ্গ ও শব্দ" },
+                    { num: "অধ্যায় ০৮", name: "আলোর প্রতিফলন" },
+                    { num: "অধ্যায় ০৯", name: "আলোর প্রতিসরণ" },
+                    { num: "অধ্যায় ১০", name: "স্থির বিদ্যুৎ" },
+                    { num: "অধ্যায় ১১", name: "চল বিদ্যুৎ" },
+                    { num: "অধ্যায় ১২", name: "বিদ্যুতের চৌম্বক ক্রিয়া" },
+                    { num: "অধ্যায় ১৩", name: "আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স" },
+                    { num: "অধ্যায় ১৪", name: "জীবন বাঁচাতে পদার্থবিজ্ঞান" }
+                ]
+            },
+            hsc1: {
+                title: "এইচএসসি পদার্থবিজ্ঞান ১ম পত্র",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "ভৌত জগৎ ও পরিমাপ" },
+                    { num: "অধ্যায় ০২", name: "ভেক্টর" },
+                    { num: "অধ্যায় ০৩", name: "গতিবিদ্যা" },
+                    { num: "অধ্যায় ০৪", name: "নিউটনীয় বলবিদ্যা" },
+                    { num: "অধ্যায় ০৫", name: "কাজ, শক্তি ও ক্ষমতা" },
+                    { num: "অধ্যায় ০৬", name: "মহাকর্ষ ও অভিকর্ষ" },
+                    { num: "অধ্যায় ০৭", name: "পদার্থের গাঠনিক ধর্ম" },
+                    { num: "অধ্যায় ০৮", name: "পর্যাবৃত্ত গতি" },
+                    { num: "অধ্যায় ০৯", name: "তরঙ্গ" },
+                    { num: "অধ্যায় ১০", name: "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব" }
+                ]
+            },
+            hsc2: {
+                title: "এইচএসসি পদার্থবিজ্ঞান ২য় পত্র",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "তাপগতিবিদ্যা" },
+                    { num: "অধ্যায় ০২", name: "স্থির তড়িৎ" },
+                    { num: "অধ্যায় ০৩", name: "চল তড়িৎ" },
+                    { num: "অধ্যায় ০৪", name: "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব" },
+                    { num: "অধ্যায় ০৫", name: "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ" },
+                    { num: "অধ্যায় ০৬", name: "জ্যামিতিক আলোকবিজ্ঞান" },
+                    { num: "অধ্যায় ০৭", name: "ভৌত আলোকবিজ্ঞান" },
+                    { num: "অধ্যায় ০৮", name: "আধুনিক পদার্থবিজ্ঞানের সূচনা" },
+                    { num: "অধ্যায় ০৯", name: "পরমাণুর মডেল এবং নিউক্লিয়ার পদার্থবিজ্ঞান" },
+                    { num: "অধ্যায় ১০", name: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স" },
+                    { num: "অধ্যায় ১১", name: "জ্যোতির্বিজ্ঞান" }
+                ]
+            },
+            admission: {
+                title: "অ্যাডমিশন ফিজিক্স",
+                chapters: [
+                    { num: "মডিউল ০১", name: "ভেক্টর ও গতিবিদ্যা" },
+                    { num: "মডিউল ০২", name: "বলবিদ্যা ও কাজ-শক্তি" },
+                    { num: "মডিউল ০৩", name: "মহাকর্ষ ও পর্যাবৃত্ত গতি" },
+                    { num: "মডিউল ০৪", name: "তাপগতিবিদ্যা ও গ্যাস" },
+                    { num: "মডিউল ০৫", name: "স্থির ও চল তড়িৎ" },
+                    { num: "মডিউল ০৬", name: "চৌম্বকত্ব ও তড়িৎ আবেশ" },
+                    { num: "মডিউল ০৭", name: "জ্যামিতিক ও ভৌত আলোকবিজ্ঞান" },
+                    { num: "মডিউল ০৮", name: "আধুনিক পদার্থবিজ্ঞান ও সেমিকন্ডাক্টর" }
+                ]
+            }
+        };
+
+        const resourceTypes = [
+            { id: "concept", icon: "📖", title: "Board Book Concept", desc: "মূল বইয়ের সহজ ব্যাখ্যা ও থিওরি" },
+            { id: "math", icon: "∑", title: "গাণিতিক পদার্থবিজ্ঞান", desc: "টাইপভিত্তিক গাণিতিক সমস্যা ও সমাধান" },
+            { id: "mcq", icon: "☑️", title: "M.C.Q প্রশ্ন ব্যাংক", desc: "বোর্ড ও শীর্ষ কলেজের বহুনির্বাচনি প্রশ্ন" },
+            { id: "cq", icon: "📝", title: "C.Q প্রশ্ন ব্যাংক", desc: "বিগত বোর্ড পরীক্ষার সৃজনশীল প্রশ্ন" },
+            { id: "revision", icon: "⚡", title: "কুইক রিভিশন নোটস", desc: "একনজরে সকল গুরুত্বপূর্ণ সূত্র" },
+            { id: "admission", icon: "🎓", title: "ভর্তি পরীক্ষা প্রস্তুতি", desc: "বিশ্ববিদ্যালয় ও ইঞ্জিনিয়ারিং প্রশ্নব্যাংক" }
+        ];
+
+        let currentBookKey = 'ssc';
+        let currentChapterIndex = 0;
+        let currentEditingKey = '';
+        let isAdminMode = false;
+
+        // পাবলিশ করা ডেটা + লোকাল ড্রাফট ডেটা একসাথে লোড হবে
+        let localDrafts = JSON.parse(localStorage.getItem('physicsLearnData')) || {};
+        let savedContents = Object.assign({}, PUBLISHED_CONTENTS, localDrafts);
+
+        function toggleAdminMode(forceState) {
+            if (localStorage.getItem('isLabluAdminAuth') !== 'true') return;
+
+            isAdminMode = typeof forceState === 'boolean' ? forceState : !isAdminMode;
+            const btn = document.getElementById('admin-toggle-btn');
+            const toolbar = document.getElementById('admin-toolbar');
+            
+            if (isAdminMode) {
+                document.body.classList.add('admin-mode');
+                btn.classList.add('active');
+                btn.innerHTML = '✅ অ্যাডমিন চালু';
+                toolbar.style.display = 'flex';
+            } else {
+                document.body.classList.remove('admin-mode');
+                btn.classList.remove('active');
+                btn.innerHTML = '⚙️ অ্যাডমিন';
+                toolbar.style.display = 'none';
+            }
+        }
+
+        function openBook(bookKey) {
+            currentBookKey = bookKey;
+            const book = booksData[bookKey];
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('book-detail-view').style.display = 'block';
+            document.getElementById('detail-book-title').textContent = book.title;
+
+            renderChapterDropdownList(book.chapters);
+            selectChapter(0);
+            toggleChapterDropdown(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderChapterDropdownList(chapters) {
+            const listContainer = document.getElementById('chapter-dropdown-list');
+            listContainer.innerHTML = '';
+
+            chapters.forEach((chapter, index) => {
+                const item = document.createElement('button');
+                item.className = 'dropdown-chapter-item';
+                item.innerHTML = `
+                    <span class="d-ch-num">${chapter.num}</span>
+                    <span class="d-ch-name">${chapter.name}</span>
+                `;
+                item.onclick = () => {
+                    selectChapter(index);
+                    toggleChapterDropdown(false);
+                };
+                listContainer.appendChild(item);
+            });
+        }
+
+        function toggleChapterDropdown(forceState) {
+            const menu = document.getElementById('chapter-dropdown-menu');
+            if (typeof forceState === 'boolean') {
+                menu.classList.toggle('open', forceState);
+            } else {
+                menu.classList.toggle('open');
+            }
+        }
+
+        function selectChapter(index) {
+            currentChapterIndex = index;
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[index];
+
+            const items = document.querySelectorAll('.dropdown-chapter-item');
+            items.forEach((item, idx) => item.classList.toggle('active', idx === index));
+
+            document.getElementById('active-chapter-title').textContent = `${chapter.num}: ${chapter.name}`;
+
+            const grid = document.getElementById('chapter-resources-grid');
+            grid.innerHTML = resourceTypes.map(item => {
+                const storageKey = `${currentBookKey}_ch${index}_${item.id}`;
+                const hasContent = savedContents[storageKey] && savedContents[storageKey].trim() !== '';
+
+                return `
+                <div class="res-card">
+                    <div class="res-card-main" onclick="openReader('${storageKey}', '${item.title}')">
+                        <div class="res-info">
+                            <div class="res-icon">${item.icon}</div>
+                            <div class="res-text">
+                                <h5>${item.title}</h5>
+                                <span>${item.desc}</span>
+                                ${hasContent ? '<span class="content-badge">✓ কনটেন্ট যুক্ত আছে</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="font-size:18px; color:#0056b3; font-weight:bold;">›</div>
+                    </div>
+                    <button class="edit-content-btn" onclick="openEditor('${storageKey}', '${item.title}')">
+                        ✏️ কনটেন্ট লিখুন / এডিট করুন
+                    </button>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openReader(storageKey, resourceTitle) {
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[currentChapterIndex];
+            document.getElementById('reader-title').textContent = `${chapter.num} - ${resourceTitle}`;
+            
+            const content = savedContents[storageKey];
+            const contentBox = document.getElementById('reader-content');
+            
+            if (content && content.trim() !== '') {
+                contentBox.innerHTML = content;
+            } else {
+                contentBox.innerHTML = `
+                    <div style="text-align:center; padding: 30px 10px; color: #666;">
+                        <p style="font-size: 16px; margin-bottom: 6px;">📭 এই অধ্যায়ের কনটেন্ট শীঘ্রই যুক্ত করা হবে।</p>
+                        <p style="font-size: 13px;">আমাদের সাথে থাকার জন্য ধন্যবাদ।</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('reader-modal').classList.add('open');
+        }
+
+        function openEditor(storageKey, resourceTitle) {
+            if (localStorage.getItem('isLabluAdminAuth') !== 'true') return;
+
+            currentEditingKey = storageKey;
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[currentChapterIndex];
+            
+            document.getElementById('editor-title').textContent = `লিখুন: ${chapter.num} (${resourceTitle})`;
+            document.getElementById('rich-editor').innerHTML = savedContents[storageKey] || '';
+            document.getElementById('editor-modal').classList.add('open');
+        }
+
+        function formatDoc(cmd) {
+            document.execCommand(cmd, false, null);
+            document.getElementById('rich-editor').focus();
+        }
+
+        function insertFormula() {
+            const formula = prompt("সূত্রটি লিখুন (যেমন: F = ma বা v² = u² + 2as):");
+            if (formula) {
+                const editor = document.getElementById('rich-editor');
+                editor.innerHTML += ` <strong style="background:#eef5fc; padding:2px 6px; border-radius:4px; color:#0056b3;">${formula}</strong> `;
+            }
+        }
+
+        function saveContent() {
+            const content = document.getElementById('rich-editor').innerHTML;
+            savedContents[currentEditingKey] = content;
+            localDrafts[currentEditingKey] = content;
+            localStorage.setItem('physicsLearnData', JSON.stringify(localDrafts));
+            
+            closeModal('editor-modal');
+            selectChapter(currentChapterIndex);
+            alert('✅ কনটেন্ট সেভ হয়েছে! সব ভিজিটরকে দেখাতে "🚀 পাবলিশ কোড ডাউনলোড" বাটন ব্যবহার করুন।');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+
+        // সব কনটেন্ট এম্বেড করে নতুন index.html ফাইল তৈরি ও ডাউনলোড করবে
+        function downloadPublishedHTML() {
+            const cloneDoc = document.documentElement.cloneNode(true);
+            
+            // অ্যাডমিন স্টেট পরিষ্কার করা যাতে ভিজিটররা লগআউট অবস্থায় দেখে
+            cloneDoc.querySelector('body').classList.remove('is-admin-auth', 'admin-mode');
+            const toolbar = cloneDoc.querySelector('#admin-toolbar');
+            if (toolbar) toolbar.style.display = 'none';
+            const adminBtn = cloneDoc.querySelector('#admin-toggle-btn');
+            if (adminBtn) {
+                adminBtn.classList.remove('active');
+                adminBtn.innerHTML = '⚙️ অ্যাডমিন';
+            }
+
+            // ওপেন থাকা মোডাল বা ভিউ রিসেট করা
+            cloneDoc.querySelector('#home-view').style.display = 'block';
+            cloneDoc.querySelector('#book-detail-view').style.display = 'none';
+            cloneDoc.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+
+            // সব লেখা কনটেন্ট PUBLISHED_CONTENTS ভেরিয়েবলের ভেতর ঢুকিয়ে দেওয়া
+            const dataScript = cloneDoc.querySelector('#embedded-data-script');
+            if (dataScript) {
+                dataScript.textContent = `\n        const PUBLISHED_CONTENTS = ${JSON.stringify(savedContents, null, 4)};\n    `;
+            }
+
+            const fullHTML = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedContents, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "physics_learn_backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function showHome() {
+            document.getElementById('book-detail-view').style.display = 'none';
+            toggleChapterDropdown(false);
+            document.getElementById('home-view').style.display = 'block';
+            navMenu.classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.querySelector('.chapter-menu-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                toggleChapterDropdown(false);
+            }
+        });
+    </script>
+
+</body>
+</html>
