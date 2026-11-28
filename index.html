@@ -19,7 +19,7 @@
             overflow-x: hidden;
         }
 
-        /* সুসজ্জিত হেডার ডিজাইন */
+        /* Header */
         header {
             background-color: #ffffff;
             padding: 10px 16px;
@@ -51,7 +51,7 @@
             gap: 8px;
         }
 
-        /* Admin Toggle Button - ভিজিটরদের জন্য লুকানো */
+        /* Admin Toggle Button - Hidden from visitors */
         .admin-toggle-btn {
             display: none;
             background-color: #f0f4f8;
@@ -343,31 +343,72 @@
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
         .card {
             background: white;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.09);
             transition: transform 0.25s, box-shadow 0.25s;
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.14);
         }
 
-        .card img {
+        .cover-wrapper {
+            position: relative;
             width: 100%;
-            height: 260px;
+            overflow: hidden;
+            background: #e9eef5;
+        }
+
+        .card img.cover-img {
+            width: 100%;
+            height: 290px;
             object-fit: cover;
+            display: block;
             border-bottom: 1px solid #eee;
+        }
+
+        .video-card .cover-wrapper img.cover-img {
+            height: 195px;
+        }
+
+        /* Admin Change Cover Button */
+        .change-cover-btn {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+        }
+
+        .change-cover-btn:hover {
+            background: #0056b3;
+        }
+
+        body.admin-mode .change-cover-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .ebook-card-footer {
@@ -390,6 +431,1291 @@
             color: #ffffff;
             border: none;
             cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        .open-book-btn:hover {
+            background-color: #003d82;
+        }
+
+        .video-card {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .video-card-footer {
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .video-card-footer h3 {
+            font-size: 17px;
+            color: #0056b3;
+            line-height: 1.35;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .watch-course-btn {
+            background: #eef5fc;
+            color: #0056b3;
+            border: 1px solid #b8d4f5;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: all 0.2s;
+        }
+
+        .video-card:hover .watch-course-btn {
+            background: #0056b3;
+            color: #ffffff;
+        }
+
+        /* Book Detail View */
+        #book-detail-view {
+            display: none;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .detail-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 14px 16px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .back-btn {
+            background-color: #eef5fc;
+            color: #0056b3;
+            border: 1px solid #b8d4f5;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .detail-book-title-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .detail-book-title {
+            font-size: 17px;
+            color: #0056b3;
+            font-weight: 700;
+        }
+
+        .resources-section {
+            background-color: #ffffff;
+            background-image: linear-gradient(#f3f6fa 1px, transparent 1px), linear-gradient(90deg, #f3f6fa 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border: 1px solid #e1e8ed;
+        }
+
+        .resource-header {
+            border-left: 4px solid #0056b3;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            background: #ffffff;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .resource-header h4 { font-size: 18px; color: #0056b3; margin-bottom: 4px; }
+        .resource-header p { font-size: 12px; color: #666; }
+
+        .resource-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .res-card {
+            background: #ffffff;
+            border: 1px solid #d8e2ec;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .res-card:hover {
+            transform: translateY(-2px);
+            border-color: #0056b3;
+        }
+
+        .res-card-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .res-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .res-icon {
+            width: 42px;
+            height: 42px;
+            background: #eef5fc;
+            color: #0056b3;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .res-text h5 { font-size: 15px; color: #1a202c; margin-bottom: 2px; }
+        .res-text span { font-size: 12px; color: #666; display: block; line-height: 1.3; }
+
+        .content-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #e6f4ea;
+            color: #137333;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .edit-content-btn {
+            display: none;
+            width: 100%;
+            background-color: #fff8e1;
+            color: #b06000;
+            border: 1px dashed #f9ab00;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        body.admin-mode .edit-content-btn {
+            display: block;
+        }
+
+        /* Chapter Dropdown */
+        .chapter-menu-wrapper { position: relative; }
+        .header-chapter-btn {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .chapter-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 270px;
+            max-width: 88vw;
+            max-height: 60vh;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            border: 1px solid #d8e2ec;
+            overflow: hidden;
+            flex-direction: column;
+            z-index: 1200;
+        }
+
+        .chapter-dropdown-menu.open { display: flex; }
+
+        .dropdown-menu-header {
+            background: #0056b3;
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .dropdown-menu-close {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .chapter-dropdown-list {
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dropdown-chapter-item {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+
+        .dropdown-chapter-item.active {
+            background: #0056b3;
+            color: #ffffff;
+        }
+
+        .dropdown-chapter-item .d-ch-num { font-size: 12px; font-weight: 700; color: #0056b3; display: block; }
+        .dropdown-chapter-item.active .d-ch-num { color: #cce4ff; }
+        .dropdown-chapter-item .d-ch-name { font-size: 14px; font-weight: 600; }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            max-height: 85vh;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .modal-header {
+            background: #0056b3;
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 { font-size: 16px; }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 18px;
+            overflow-y: auto;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .editor-toolbar button {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 5px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .editor-area {
+            width: 100%;
+            min-height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-save {
+            background: #0056b3;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .reader-content-display { white-space: pre-wrap; }
+
+        .pin-input, .text-input {
+            width: 100%;
+            padding: 11px;
+            font-size: 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 8px;
+            outline: none;
+        }
+
+        .pin-input {
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 6px;
+        }
+
+        .pin-input:focus, .text-input:focus {
+            border-color: #0056b3;
+        }
+
+        footer {
+            background-color: #222;
+            color: #ddd;
+            text-align: center;
+            padding: 20px 16px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" id="brand-logo" onclick="handleLogoTap()">Physics Learn</div>
+        
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#" onclick="showHome()">হোম</a></li>
+                <li><a href="#ebook-section" onclick="showHome()">ই-বুক</a></li>
+                <li><a href="#video-section" onclick="showHome()">কোর্সসমূহ</a></li>
+            </ul>
+        </nav>
+
+        <div class="mobile-search-wrapper">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="অধ্যায় বা টপিক খুঁজুন...">
+                <button id="search-btn">🔍</button>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="admin-toggle-btn" id="admin-toggle-btn" onclick="toggleAdminMode()">
+                ⚙️ অ্যাডমিন
+            </button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Admin Toolbar -->
+    <div id="admin-toolbar">
+        <span>🛠️ <strong>অ্যাডমিন প্যানেল:</strong></span>
+        <button class="publish-btn" onclick="downloadPublishedHTML()">🚀 পাবলিশ কোড ডাউনলোড</button>
+        <button class="backup-btn" onclick="exportData()">📥 ব্যাকআপ (JSON)</button>
+        <button class="logout-btn" onclick="logoutAdmin()">🔒 লগআউট</button>
+    </div>
+
+    <div id="home-view">
+        <section class="hero">
+            <h1>পদার্থবিজ্ঞান শিখুন সহজে</h1>
+            <p>এসএসসি, এইচএসসি এবং অ্যাডমিশন শিক্ষার্থীদের জন্য সম্পূর্ণ গাইডলাইন</p>
+        </section>
+
+        <main>
+            <!-- E-Book Section -->
+            <section id="ebook-section">
+                <h2 class="section-title">ই-বুক সেকশন</h2>
+                <div class="card-grid">
+                    <!-- SSC Physics -->
+                    <div class="card">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="openCoverEditor('cover_ssc', 'এসএসসি পদার্থবিজ্ঞান')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_ssc" class="cover-img" alt="SSC Physics Cover">
+                        </div>
+                        <div class="ebook-card-footer">
+                            <h3>এসএসসি পদার্থবিজ্ঞান</h3>
+                            <button class="open-book-btn" onclick="openBook('ssc')">ওপেন বুক</button>
+                        </div>
+                    </div>
+
+                    <!-- HSC Physics 1st Paper -->
+                    <div class="card">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="openCoverEditor('cover_hsc1', 'এইচএসসি পদার্থবিজ্ঞান ১ম পত্র')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_hsc1" class="cover-img" alt="HSC Physics 1st Paper Cover">
+                        </div>
+                        <div class="ebook-card-footer">
+                            <h3>এইচএসসি পদার্থবিজ্ঞান ১ম পত্র</h3>
+                            <button class="open-book-btn" onclick="openBook('hsc1')">ওপেন বুক</button>
+                        </div>
+                    </div>
+
+                    <!-- HSC Physics 2nd Paper -->
+                    <div class="card">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="openCoverEditor('cover_hsc2', 'এইচএসসি পদার্থবিজ্ঞান ২য় পত্র')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_hsc2" class="cover-img" alt="HSC Physics 2nd Paper Cover">
+                        </div>
+                        <div class="ebook-card-footer">
+                            <h3>এইচএসসি পদার্থবিজ্ঞান ২য় পত্র</h3>
+                            <button class="open-book-btn" onclick="openBook('hsc2')">ওপেন বুক</button>
+                        </div>
+                    </div>
+
+                    <!-- Admission Physics -->
+                    <div class="card">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="openCoverEditor('cover_admission', 'অ্যাডমিশন ফিজিক্স')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_admission" class="cover-img" alt="Admission Physics Cover">
+                        </div>
+                        <div class="ebook-card-footer">
+                            <h3>অ্যাডমিশন ফিজিক্স</h3>
+                            <button class="open-book-btn" onclick="openBook('admission')">ওপেন বুক</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Video Course Section -->
+            <section id="video-section">
+                <h2 class="section-title">ভিডিও কোর্স সেকশন</h2>
+                <div class="card-grid">
+                    <!-- SSC Video Course -->
+                    <div class="card video-card" onclick="openCourseModal('course_ssc', 'এসএসসি পদার্থবিজ্ঞান ফুল কোর্স')">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="event.stopPropagation(); openCoverEditor('cover_course_ssc', 'এসএসসি পদার্থবিজ্ঞান ফুল কোর্স')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_course_ssc" class="cover-img" alt="SSC Physics Course">
+                        </div>
+                        <div class="video-card-footer">
+                            <h3>এসএসসি পদার্থবিজ্ঞান ফুল কোর্স</h3>
+                            <div class="video-meta">
+                                <span>🎬 ১৪টি অধ্যায়</span>
+                                <span>•</span>
+                                <span>👨‍🏫 লাভলু স্যার</span>
+                            </div>
+                            <button class="watch-course-btn">▶ ক্লাস দেখুন</button>
+                        </div>
+                    </div>
+
+                    <!-- HSC Video Course -->
+                    <div class="card video-card" onclick="openCourseModal('course_hsc', 'এইচএসসি পদার্থবিজ্ঞান একাডেমিক কোর্স')">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="event.stopPropagation(); openCoverEditor('cover_course_hsc', 'এইচএসসি পদার্থবিজ্ঞান একাডেমিক কোর্স')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_course_hsc" class="cover-img" alt="HSC Physics Course">
+                        </div>
+                        <div class="video-card-footer">
+                            <h3>এইচএসসি পদার্থবিজ্ঞান একাডেমিক কোর্স</h3>
+                            <div class="video-meta">
+                                <span>🎬 ১ম ও ২য় পত্র</span>
+                                <span>•</span>
+                                <span>👨‍🏫 লাভলু স্যার</span>
+                            </div>
+                            <button class="watch-course-btn">▶ ক্লাস দেখুন</button>
+                        </div>
+                    </div>
+
+                    <!-- Admission Video Course -->
+                    <div class="card video-card" onclick="openCourseModal('course_admission', 'অ্যাডমিশন ফিজিক্স ক্র্যাশ কোর্স')">
+                        <div class="cover-wrapper">
+                            <button class="change-cover-btn" onclick="event.stopPropagation(); openCoverEditor('cover_course_admission', 'অ্যাডমিশন ফিজিক্স ক্র্যাশ কোর্স')">🖼️ কভার পরিবর্তন</button>
+                            <img id="img_cover_course_admission" class="cover-img" alt="Admission Physics Course">
+                        </div>
+                        <div class="video-card-footer">
+                            <h3>অ্যাডমিশন ফিজিক্স ক্র্যাশ কোর্স</h3>
+                            <div class="video-meta">
+                                <span>🎬 ইঞ্জিনিয়ারিং ও ভার্সিটি</span>
+                                <span>•</span>
+                                <span>👨‍🏫 লাভলু স্যার</span>
+                            </div>
+                            <button class="watch-course-btn">▶ ক্লাস দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Book Detail View -->
+    <div id="book-detail-view">
+        <div class="detail-top-bar">
+            <button class="back-btn" onclick="showHome()">← ফিরে যান</button>
+            
+            <div class="detail-book-title-area">
+                <div class="detail-book-title" id="detail-book-title">বইয়ের নাম</div>
+                
+                <div class="chapter-menu-wrapper">
+                    <button class="header-chapter-btn" onclick="toggleChapterDropdown()">
+                        <span>📚 অধ্যায়সমূহ</span>
+                    </button>
+                    <div class="chapter-dropdown-menu" id="chapter-dropdown-menu">
+                        <div class="dropdown-menu-header">
+                            <span>অধ্যায় নির্বাচন করুন</span>
+                            <button class="dropdown-menu-close" onclick="toggleChapterDropdown(false)">✕</button>
+                        </div>
+                        <div class="chapter-dropdown-list" id="chapter-dropdown-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="resources-section">
+            <div class="resource-header">
+                <h4 id="active-chapter-title">অধ্যায় ০১: রিসোর্সসমূহ</h4>
+                <p>পড়ার জন্য যেকোনো কার্ডে ক্লিক করুন</p>
+            </div>
+            <div class="resource-cards-grid" id="chapter-resources-grid"></div>
+        </section>
+    </div>
+
+    <!-- Secret Admin PIN Modal -->
+    <div class="modal-overlay" id="pin-modal">
+        <div class="modal-box" style="max-width: 360px;">
+            <div class="modal-header">
+                <h3>🔐 অ্যাডমিন ভেরিফিকেশন</h3>
+                <button class="modal-close" onclick="closeModal('pin-modal')">✕</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p style="font-size: 14px; color: #555;">অ্যাডমিন প্যানেল চালু করতে আপনার গোপন পিন দিন:</p>
+                <input type="password" id="admin-pin-input" class="pin-input" maxlength="6" placeholder="••••" onkeyup="if(event.key==='Enter') verifyAdminPin()">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('pin-modal')">বাতিল</button>
+                <button class="btn-save" onclick="verifyAdminPin()">প্রবেশ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cover Image Editor Modal -->
+    <div class="modal-overlay" id="cover-modal">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 id="cover-modal-title">🖼️ কভার ছবি পরিবর্তন করুন</h3>
+                <button class="modal-close" onclick="closeModal('cover-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13px; color: #555; margin-bottom: 10px;">মোবাইল বা কম্পিউটার থেকে কভার ছবি আপলোড করুন অথবা ছবির লিংক (URL) দিন:</p>
+                
+                <label style="font-size: 13px; font-weight: bold; color: #0056b3;">১. ডিভাইস থেকে ছবি বাছাই করুন:</label>
+                <input type="file" id="cover-file-input" accept="image/*" style="margin-top: 6px; margin-bottom: 14px; width: 100%; font-size: 13px;" onchange="previewCoverFile(event)">
+                
+                <label style="font-size: 13px; font-weight: bold; color: #0056b3;">২. অথবা ছবির লিংক (URL) পেস্ট করুন:</label>
+                <input type="text" id="cover-url-input" class="text-input" placeholder="https://example.com/cover.jpg">
+
+                <div style="margin-top: 14px; text-align: center;">
+                    <img id="cover-preview-img" style="max-height: 150px; border-radius: 8px; border: 1px solid #ddd; display: none; margin: 0 auto;" alt="Preview">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="resetDefaultCover()" style="margin-right: auto; background: #fee2e2; color: #b91c1c;">ডিফল্ট কভার</button>
+                <button class="btn-cancel" onclick="closeModal('cover-modal')">বাতিল</button>
+                <button class="btn-save" onclick="saveCoverImage()">💾 সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Reader Modal -->
+    <div class="modal-overlay" id="reader-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="reader-title">শিরোনাম</h3>
+                <button class="modal-close" onclick="closeModal('reader-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="reader-content" class="reader-content-display"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="course-edit-shortcut" class="btn-save" style="display:none; margin-right:auto; background:#d97706;" onclick="editCurrentCourseFromReader()">✏️ কোর্স ক্লাস / ভিডিও লিংক যুক্ত করুন</button>
+                <button class="btn-cancel" onclick="closeModal('reader-modal')">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Editor Modal -->
+    <div class="modal-overlay" id="editor-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="editor-title">কনটেন্ট লিখুন</h3>
+                <button class="modal-close" onclick="closeModal('editor-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-toolbar">
+                    <button type="button" onclick="formatDoc('bold')"><b>B</b> বোল্ড</button>
+                    <button type="button" onclick="formatDoc('italic')"><i>I</i> ইটালিক</button>
+                    <button type="button" onclick="formatDoc('underline')"><u>U</u> আন্ডারলাইন</button>
+                    <button type="button" onclick="formatDoc('insertUnorderedList')">• তালিকা</button>
+                    <button type="button" onclick="insertFormula()">∑ সূত্র</button>
+                    <button type="button" onclick="insertVideoLink()">🎬 ভিডিও লিংক</button>
+                </div>
+                <div id="rich-editor" class="editor-area" contenteditable="true" placeholder="এখানে আপনার নোটস, থিওরি, প্রশ্ন বা ক্লাস লিংক লিখুন..."></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('editor-modal')">বাতিল</button>
+                <button class="btn-save" onclick="saveContent()">💾 সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; ২০২৬ Physics Learn with Lablu. সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <script id="embedded-data-script">
+        const PUBLISHED_CONTENTS = {};
+    </script>
+
+    <script>
+        const SECRET_ADMIN_PIN = "2026";
+
+        // বিল্ট-ইন কাস্টম ডিজাইন করা বই ও কোর্সের কভার পেজ (SVG Data URIs)
+        function createBookCoverSVG(badge, titleBn, subtitleEn, c1, c2, accent, symbol) {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="400" height="520" fill="url(#bg)"/>
+                <rect width="400" height="520" fill="url(#grid)"/>
+                <rect x="0" y="0" width="18" height="520" fill="rgba(0,0,0,0.28)"/>
+                <circle cx="330" cy="95" r="95" fill="rgba(255,255,255,0.07)"/>
+                <circle cx="70" cy="430" r="110" fill="rgba(255,255,255,0.05)"/>
+                
+                <!-- Top Badge -->
+                <rect x="42" y="38" width="150" height="32" rx="16" fill="${accent}"/>
+                <text x="117" y="59" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${badge}</text>
+                
+                <!-- Physics Orbit Graphic -->
+                <g transform="translate(205, 200)">
+                    <ellipse cx="0" cy="0" rx="75" ry="26" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" transform="rotate(30)"/>
+                    <ellipse cx="0" cy="0" rx="75" ry="26" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" transform="rotate(-30)"/>
+                    <ellipse cx="0" cy="0" rx="75" ry="26" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" transform="rotate(90)"/>
+                    <circle cx="0" cy="0" r="16" fill="${accent}"/>
+                    <text x="0" y="6" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">${symbol}</text>
+                </g>
+
+                <!-- Book Title -->
+                <text x="205" y="335" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">${titleBn}</text>
+                <text x="205" y="368" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.85)" text-anchor="middle" letter-spacing="1">${subtitleEn}</text>
+                
+                <!-- Bottom Author Strip -->
+                <line x1="65" y1="415" x2="345" y2="415" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                <text x="205" y="450" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="${accent}" text-anchor="middle">Physics Learn with Lablu</text>
+                <text x="205" y="474" font-family="Segoe UI, sans-serif" font-size="12" fill="rgba(255,255,255,0.75)" text-anchor="middle">বোর্ড কনসেপ্ট • গাণিতিক সমস্যা • MCQ ও CQ</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function createCourseCoverSVG(tag, titleBn, subtitleEn, c1, c2, accent) {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+                <defs>
+                    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="340" fill="url(#cbg)"/>
+                <circle cx="520" cy="60" r="120" fill="rgba(255,255,255,0.07)"/>
+                <circle cx="80" cy="300" r="100" fill="rgba(255,255,255,0.06)"/>
+                
+                <!-- Wave Line -->
+                <path d="M 0 260 Q 75 210, 150 260 T 300 260 T 450 260 T 600 260" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3"/>
+                
+                <!-- Tag -->
+                <rect x="35" y="30" width="170" height="30" rx="15" fill="${accent}"/>
+                <text x="120" y="50" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">${tag}</text>
+
+                <!-- Play Button Icon -->
+                <circle cx="490" cy="170" r="42" fill="rgba(255,255,255,0.2)"/>
+                <circle cx="490" cy="170" r="30" fill="${accent}"/>
+                <polygon points="483,157 483,183 505,170" fill="#0f172a"/>
+
+                <!-- Title -->
+                <text x="35" y="145" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" fill="#ffffff">${titleBn}</text>
+                <text x="35" y="182" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="rgba(255,255,255,0.88)">${subtitleEn}</text>
+                <text x="35" y="295" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="${accent}">ইন্সট্রাক্টর: লাভলু স্যার • Physics Learn</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_COVERS = {
+            cover_ssc: createBookCoverSVG("CLASS 9 - 10", "এসএসসি পদার্থবিজ্ঞান", "SSC PHYSICS DIGITAL BOOK", "#0f4c81", "#0083b0", "#ffd166", "F=ma"),
+            cover_hsc1: createBookCoverSVG("HSC 1ST PAPER", "পদার্থবিজ্ঞান ১ম পত্র", "VECTOR • DYNAMICS • GRAVITY", "#1e3a8a", "#3b82f6", "#38bdf8", "v⃗"),
+            cover_hsc2: createBookCoverSVG("HSC 2ND PAPER", "পদার্থবিজ্ঞান ২য় পত্র", "THERMODYNAMICS • OPTICS • MODERN", "#312e81", "#6366f1", "#fbbf24", "E=mc²"),
+            cover_admission: createBookCoverSVG("ADMISSION PREP", "অ্যাডমিশন ফিজিক্স", "BUET • MEDICAL • UNIVERSITY", "#064e3b", "#059669", "#a7f3d0", "∫dx"),
+            cover_course_ssc: createCourseCoverSVG("SSC FULL COURSE", "এসএসসি পদার্থবিজ্ঞান", "বেসিক থেকে অ্যাডভান্সড সম্পূর্ণ ভিডিও ক্লাস", "#0c4a6e", "#0284c7", "#fde047"),
+            cover_course_hsc: createCourseCoverSVG("HSC ACADEMIC", "এইচএসসি পদার্থবিজ্ঞান", "১ম ও ২য় পত্র অধ্যায়ভিত্তিক একাডেমিক কোর্স", "#1e1b4b", "#4338ca", "#38bdf8"),
+            cover_course_admission: createCourseCoverSVG("CRASH COURSE", "অ্যাডমিশন ফিজিক্স", "শর্টকাট টেকনিক ও প্রশ্নব্যাংক সলভ ক্লাস", "#134e4a", "#0d9488", "#fcd34d")
+        };
+
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburgerBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function handleLogoTap() {
+            showHome();
+            if (localStorage.getItem('isLabluAdminAuth') === 'true') return;
+
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('pin-modal').classList.add('open');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function verifyAdminPin() {
+            const enteredPin = document.getElementById('admin-pin-input').value;
+            if (enteredPin === SECRET_ADMIN_PIN) {
+                localStorage.setItem('isLabluAdminAuth', 'true');
+                document.body.classList.add('is-admin-auth');
+                closeModal('pin-modal');
+                toggleAdminMode(true);
+                alert('✅ স্বাগতম! অ্যাডমিন অ্যাক্সেস চালু হয়েছে।');
+            } else {
+                alert('❌ ভুল পিন! আবার চেষ্টা করুন।');
+                document.getElementById('admin-pin-input').value = '';
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('isLabluAdminAuth');
+            document.body.classList.remove('is-admin-auth');
+            toggleAdminMode(false);
+            alert('🔒 অ্যাডমিন প্যানেল লুকানো হয়েছে।');
+        }
+
+        const booksData = {
+            ssc: {
+                title: "এসএসসি পদার্থবিজ্ঞান",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "ভৌত রাশি ও পরিমাপ" },
+                    { num: "অধ্যায় ০২", name: "গতি" },
+                    { num: "অধ্যায় ০৩", name: "বল" },
+                    { num: "অধ্যায় ০৪", name: "কাজ, ক্ষমতা ও শক্তি" },
+                    { num: "অধ্যায় ০৫", name: "পদার্থের অবস্থা ও চাপ" },
+                    { num: "অধ্যায় ০৬", name: "বস্তুর ওপর তাপের প্রভাব" },
+                    { num: "অধ্যায় ০৭", name: "তরঙ্গ ও শব্দ" },
+                    { num: "অধ্যায় ০৮", name: "আলোর প্রতিফলন" },
+                    { num: "অধ্যায় ০৯", name: "আলোর প্রতিসরণ" },
+                    { num: "অধ্যায় ১০", name: "স্থির বিদ্যুৎ" },
+                    { num: "অধ্যায় ১১", name: "চল বিদ্যুৎ" },
+                    { num: "অধ্যায় ১২", name: "বিদ্যুতের চৌম্বক ক্রিয়া" },
+                    { num: "অধ্যায় ১৩", name: "আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স" },
+                    { num: "অধ্যায় ১৪", name: "জীবন বাঁচাতে পদার্থবিজ্ঞান" }
+                ]
+            },
+            hsc1: {
+                title: "এইচএসসি পদার্থবিজ্ঞান ১ম পত্র",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "ভৌত জগৎ ও পরিমাপ" },
+                    { num: "অধ্যায় ০২", name: "ভেক্টর" },
+                    { num: "অধ্যায় ০৩", name: "গতিবিদ্যা" },
+                    { num: "অধ্যায় ০৪", name: "নিউটনীয় বলবিদ্যা" },
+                    { num: "অধ্যায় ০৫", name: "কাজ, শক্তি ও ক্ষমতা" },
+                    { num: "অধ্যায় ০৬", name: "মহাকর্ষ ও অভিকর্ষ" },
+                    { num: "অধ্যায় ০৭", name: "পদার্থের গাঠনিক ধর্ম" },
+                    { num: "অধ্যায় ০৮", name: "পর্যাবৃত্ত গতি" },
+                    { num: "অধ্যায় ০৯", name: "তরঙ্গ" },
+                    { num: "অধ্যায় ১০", name: "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব" }
+                ]
+            },
+            hsc2: {
+                title: "এইচএসসি পদার্থবিজ্ঞান ২য় পত্র",
+                chapters: [
+                    { num: "অধ্যায় ০১", name: "তাপগতিবিদ্যা" },
+                    { num: "অধ্যায় ০২", name: "স্থির তড়িৎ" },
+                    { num: "অধ্যায় ০৩", name: "চল তড়িৎ" },
+                    { num: "অধ্যায় ০৪", name: "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব" },
+                    { num: "অধ্যায় ০৫", name: "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ" },
+                    { num: "অধ্যায় ০৬", name: "জ্যামিতিক আলোকবিজ্ঞান" },
+                    { num: "অধ্যায় ০৭", name: "ভৌত আলোকবিজ্ঞান" },
+                    { num: "অধ্যায় ০৮", name: "আধুনিক পদার্থবিজ্ঞানের সূচনা" },
+                    { num: "অধ্যায় ০৯", name: "পরমাণুর মডেল এবং নিউক্লিয়ার পদার্থবিজ্ঞান" },
+                    { num: "অধ্যায় ১০", name: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স" },
+                    { num: "অধ্যায় ১১", name: "জ্যোতির্বিজ্ঞান" }
+                ]
+            },
+            admission: {
+                title: "অ্যাডমিশন ফিজিক্স",
+                chapters: [
+                    { num: "মডিউল ০১", name: "ভেক্টর ও গতিবিদ্যা" },
+                    { num: "মডিউল ০২", name: "বলবিদ্যা ও কাজ-শক্তি" },
+                    { num: "মডিউল ০৩", name: "মহাকর্ষ ও পর্যাবৃত্ত গতি" },
+                    { num: "মডিউল ০৪", name: "তাপগতিবিদ্যা ও গ্যাস" },
+                    { num: "মডিউল ০৫", name: "স্থির ও চল তড়িৎ" },
+                    { num: "মডিউল ০৬", name: "চৌম্বকত্ব ও তড়িৎ আবেশ" },
+                    { num: "মডিউল ০৭", name: "জ্যামিতিক ও ভৌত আলোকবিজ্ঞান" },
+                    { num: "মডিউল ০৮", name: "আধুনিক পদার্থবিজ্ঞান ও সেমিকন্ডাক্টর" }
+                ]
+            }
+        };
+
+        const resourceTypes = [
+            { id: "concept", icon: "📖", title: "Board Book Concept", desc: "মূল বইয়ের সহজ ব্যাখ্যা ও থিওরি" },
+            { id: "math", icon: "∑", title: "গাণিতিক পদার্থবিজ্ঞান", desc: "টাইপভিত্তিক গাণিতিক সমস্যা ও সমাধান" },
+            { id: "mcq", icon: "☑️", title: "M.C.Q প্রশ্ন ব্যাংক", desc: "বোর্ড ও শীর্ষ কলেজের বহুনির্বাচনি প্রশ্ন" },
+            { id: "cq", icon: "📝", title: "C.Q প্রশ্ন ব্যাংক", desc: "বিগত বোর্ড পরীক্ষার সৃজনশীল প্রশ্ন" },
+            { id: "revision", icon: "⚡", title: "কুইক রিভিশন নোটস", desc: "একনজরে সকল গুরুত্বপূর্ণ সূত্র" },
+            { id: "admission", icon: "🎓", title: "ভর্তি পরীক্ষা প্রস্তুতি", desc: "বিশ্ববিদ্যালয় ও ইঞ্জিনিয়ারিং প্রশ্নব্যাংক" }
+        ];
+
+        let currentBookKey = 'ssc';
+        let currentChapterIndex = 0;
+        let currentEditingKey = '';
+        let currentEditingTitle = '';
+        let currentCoverKey = '';
+        let tempCoverDataUrl = '';
+        let isAdminMode = false;
+
+        let localDrafts = JSON.parse(localStorage.getItem('physicsLearnData')) || {};
+        let savedContents = Object.assign({}, PUBLISHED_CONTENTS, localDrafts);
+
+        // সব বই ও কোর্সের কভার পেজ রেন্ডার করা
+        function applyAllCovers() {
+            Object.keys(DEFAULT_COVERS).forEach(key => {
+                const imgEl = document.getElementById('img_' + key);
+                if (imgEl) {
+                    imgEl.src = savedContents[key] || DEFAULT_COVERS[key];
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyAllCovers();
+            if (localStorage.getItem('isLabluAdminAuth') === 'true') {
+                document.body.classList.add('is-admin-auth');
+            } else if (window.location.search.includes('admin=1')) {
+                openPinModal();
+            }
+        });
+
+        function toggleAdminMode(forceState) {
+            if (localStorage.getItem('isLabluAdminAuth') !== 'true') return;
+
+            isAdminMode = typeof forceState === 'boolean' ? forceState : !isAdminMode;
+            const btn = document.getElementById('admin-toggle-btn');
+            const toolbar = document.getElementById('admin-toolbar');
+            
+            if (isAdminMode) {
+                document.body.classList.add('admin-mode');
+                btn.classList.add('active');
+                btn.innerHTML = '✅ অ্যাডমিন চালু';
+                toolbar.style.display = 'flex';
+            } else {
+                document.body.classList.remove('admin-mode');
+                btn.classList.remove('active');
+                btn.innerHTML = '⚙️ অ্যাডমিন';
+                toolbar.style.display = 'none';
+            }
+        }
+
+        // Cover Editor Functions
+        function openCoverEditor(coverKey, title) {
+            if (localStorage.getItem('isLabluAdminAuth') !== 'true') return;
+            currentCoverKey = coverKey;
+            tempCoverDataUrl = '';
+            document.getElementById('cover-modal-title').textContent = `🖼️ কভার: ${title}`;
+            document.getElementById('cover-file-input').value = '';
+            document.getElementById('cover-url-input').value = savedContents[coverKey] && !savedContents[coverKey].startsWith('data:') ? savedContents[coverKey] : '';
+            
+            const preview = document.getElementById('cover-preview-img');
+            preview.src = savedContents[coverKey] || DEFAULT_COVERS[coverKey];
+            preview.style.display = 'block';
+            
+            document.getElementById('cover-modal').classList.add('open');
+        }
+
+        function previewCoverFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempCoverDataUrl = e.target.result;
+                const preview = document.getElementById('cover-preview-img');
+                preview.src = tempCoverDataUrl;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveCoverImage() {
+            const urlVal = document.getElementById('cover-url-input').value.trim();
+            const finalSrc = tempCoverDataUrl || urlVal;
+            if (!finalSrc) {
+                alert('অনুগ্রহ করে একটি ছবি আপলোড করুন অথবা ছবির লিংক দিন।');
+                return;
+            }
+            savedContents[currentCoverKey] = finalSrc;
+            localDrafts[currentCoverKey] = finalSrc;
+            localStorage.setItem('physicsLearnData', JSON.stringify(localDrafts));
+            applyAllCovers();
+            closeModal('cover-modal');
+            alert('✅ কভার ছবি আপডেট হয়েছে!');
+        }
+
+        function resetDefaultCover() {
+            delete savedContents[currentCoverKey];
+            delete localDrafts[currentCoverKey];
+            localStorage.setItem('physicsLearnData', JSON.stringify(localDrafts));
+            applyAllCovers();
+            closeModal('cover-modal');
+            alert('🔄 ডিফল্ট কভার ফিরিয়ে আনা হয়েছে।');
+        }
+
+        // Video Course Modal
+        function openCourseModal(courseKey, courseTitle) {
+            currentEditingKey = courseKey;
+            currentEditingTitle = courseTitle;
+            document.getElementById('reader-title').textContent = `🎬 ${courseTitle}`;
+            
+            const content = savedContents[courseKey];
+            const contentBox = document.getElementById('reader-content');
+            const editShortcut = document.getElementById('course-edit-shortcut');
+
+            editShortcut.style.display = isAdminMode ? 'inline-block' : 'none';
+
+            if (content && content.trim() !== '') {
+                contentBox.innerHTML = content;
+            } else {
+                contentBox.innerHTML = `
+                    <div style="text-align:center; padding: 30px 10px; color: #666;">
+                        <p style="font-size: 16px; margin-bottom: 6px;">🎥 এই কোর্সের ক্লাস তালিকা ও ভিডিও লিংক শীঘ্রই যুক্ত করা হবে।</p>
+                        <p style="font-size: 13px;">আমাদের সাথে থাকার জন্য ধন্যবাদ।</p>
+                    </div>
+                `;
+            }
+            document.getElementById('reader-modal').classList.add('open');
+        }
+
+        function editCurrentCourseFromReader() {
+            closeModal('reader-modal');
+            document.getElementById('editor-title').textContent = `কোর্স ক্লাস লিখুন: ${currentEditingTitle}`;
+            document.getElementById('rich-editor').innerHTML = savedContents[currentEditingKey] || '';
+            document.getElementById('editor-modal').classList.add('open');
+        }
+
+        function openBook(bookKey) {
+            currentBookKey = bookKey;
+            const book = booksData[bookKey];
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('book-detail-view').style.display = 'block';
+            document.getElementById('detail-book-title').textContent = book.title;
+
+            renderChapterDropdownList(book.chapters);
+            selectChapter(0);
+            toggleChapterDropdown(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderChapterDropdownList(chapters) {
+            const listContainer = document.getElementById('chapter-dropdown-list');
+            listContainer.innerHTML = '';
+
+            chapters.forEach((chapter, index) => {
+                const item = document.createElement('button');
+                item.className = 'dropdown-chapter-item';
+                item.innerHTML = `
+                    <span class="d-ch-num">${chapter.num}</span>
+                    <span class="d-ch-name">${chapter.name}</span>
+                `;
+                item.onclick = () => {
+                    selectChapter(index);
+                    toggleChapterDropdown(false);
+                };
+                listContainer.appendChild(item);
+            });
+        }
+
+        function toggleChapterDropdown(forceState) {
+            const menu = document.getElementById('chapter-dropdown-menu');
+            if (typeof forceState === 'boolean') {
+                menu.classList.toggle('open', forceState);
+            } else {
+                menu.classList.toggle('open');
+            }
+        }
+
+        function selectChapter(index) {
+            currentChapterIndex = index;
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[index];
+
+            const items = document.querySelectorAll('.dropdown-chapter-item');
+            items.forEach((item, idx) => item.classList.toggle('active', idx === index));
+
+            document.getElementById('active-chapter-title').textContent = `${chapter.num}: ${chapter.name}`;
+
+            const grid = document.getElementById('chapter-resources-grid');
+            grid.innerHTML = resourceTypes.map(item => {
+                const storageKey = `${currentBookKey}_ch${index}_${item.id}`;
+                const hasContent = savedContents[storageKey] && savedContents[storageKey].trim() !== '';
+
+                return `
+                <div class="res-card">
+                    <div class="res-card-main" onclick="openReader('${storageKey}', '${item.title}')">
+                        <div class="res-info">
+                            <div class="res-icon">${item.icon}</div>
+                            <div class="res-text">
+                                <h5>${item.title}</h5>
+                                <span>${item.desc}</span>
+                                ${hasContent ? '<span class="content-badge">✓ কনটেন্ট যুক্ত আছে</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="font-size:18px; color:#0056b3; font-weight:bold;">›</div>
+                    </div>
+                    <button class="edit-content-btn" onclick="openEditor('${storageKey}', '${item.title}')">
+                        ✏️ কনটেন্ট লিখুন / এডিট করুন
+                    </button>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openReader(storageKey, resourceTitle) {
+            document.getElementById('course-edit-shortcut').style.display = 'none';
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[currentChapterIndex];
+            document.getElementById('reader-title').textContent = `${chapter.num} - ${resourceTitle}`;
+            
+            const content = savedContents[storageKey];
+            const contentBox = document.getElementById('reader-content');
+            
+            if (content && content.trim() !== '') {
+                contentBox.innerHTML = content;
+            } else {
+                contentBox.innerHTML = `
+                    <div style="text-align:center; padding: 30px 10px; color: #666;">
+                        <p style="font-size: 16px; margin-bottom: 6px;">📭 এই অধ্যায়ের কনটেন্ট শীঘ্রই যুক্ত করা হবে।</p>
+                        <p style="font-size: 13px;">আমাদের সাথে থাকার জন্য ধন্যবাদ।</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('reader-modal').classList.add('open');
+        }
+
+        function openEditor(storageKey, resourceTitle) {
+            if (localStorage.getItem('isLabluAdminAuth') !== 'true') return;
+
+            currentEditingKey = storageKey;
+            const book = booksData[currentBookKey];
+            const chapter = book.chapters[currentChapterIndex];
+            
+            document.getElementById('editor-title').textContent = `লিখুন: ${chapter.num} (${resourceTitle})`;
+            document.getElementById('rich-editor').innerHTML = savedContents[storageKey] || '';
+            document.getElementById('editor-modal').classList.add('open');
+        }
+
+        function formatDoc(cmd) {
+            document.execCommand(cmd, false, null);
+            document.getElementById('rich-editor').focus();
+        }
+
+        function insertFormula() {
+            const formula = prompt("সূত্রটি লিখুন (যেমন: F = ma বা v² = u² + 2as):");
+            if (formula) {
+                const editor = document.getElementById('rich-editor');
+                editor.innerHTML += ` <strong style="background:#eef5fc; padding:2px 6px; border-radius:4px; color:#0056b3;">${formula}</strong> `;
+            }
+        }
+
+        function insertVideoLink() {
+            const title = prompt("ক্লাসের শিরোনাম লিখুন (যেমন: লেকচার ০১ - ভেক্টর পরিচিতি):");
+            if (!title) return;
+            const url = prompt("YouTube বা ভিডিও লিংকটি পেস্ট করুন:");
+            if (url) {
+                const editor = document.getElementById('rich-editor');
+                editor.innerHTML += `<div style="margin:8px 0; padding:10px; background:#eef5fc; border-left:4px solid #0056b3; border-radius:6px;"><a href="${url}" target="_blank" style="color:#0056b3; font-weight:bold; text-decoration:none;">▶ ${title}</a></div>`;
+            }
+        }
+
+        function saveContent() {
+            const content = document.getElementById('rich-editor').innerHTML;
+            savedContents[currentEditingKey] = content;
+            localDrafts[currentEditingKey] = content;
+            localStorage.setItem('physicsLearnData', JSON.stringify(localDrafts));
+            
+            closeModal('editor-modal');
+            if (document.getElementById('book-detail-view').style.display === 'block') {
+                selectChapter(currentChapterIndex);
+            }
+            alert('✅ কনটেন্ট সেভ হয়েছে! সব ভিজিটরকে দেখাতে "🚀 পাবলিশ কোড ডাউনলোড" বাটন ব্যবহার করুন।');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+
+        function downloadPublishedHTML() {
+            const cloneDoc = document.documentElement.cloneNode(true);
+            
+            cloneDoc.querySelector('body').classList.remove('is-admin-auth', 'admin-mode');
+            const toolbar = cloneDoc.querySelector('#admin-toolbar');
+            if (toolbar) toolbar.style.display = 'none';
+            const adminBtn = cloneDoc.querySelector('#admin-toggle-btn');
+            if (adminBtn) {
+                adminBtn.classList.remove('active');
+                adminBtn.innerHTML = '⚙️ অ্যাডমিন';
+            }
+
+            cloneDoc.querySelector('#home-view').style.display = 'block';
+            cloneDoc.querySelector('#book-detail-view').style.display = 'none';
+            cloneDoc.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+
+            const dataScript = cloneDoc.querySelector('#embedded-data-script');
+            if (dataScript) {
+                dataScript.textContent = `\n        const PUBLISHED_CONTENTS = ${JSON.stringify(savedContents, null, 4)};\n    `;
+            }
+
+            const fullHTML = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedContents, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "physics_learn_backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function showHome() {
+            document.getElementById('book-detail-view').style.display = 'none';
+            toggleChapterDropdown(false);
+            document.getElementById('home-view').style.display = 'block';
+            navMenu.classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.querySelector('.chapter-menu-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                toggleChapterDropdown(false);
+            }
+        });
+    </script>
+
+</body>
+    </html>
             padding: 8px 14px;
             border-radius: 8px;
             font-size: 13px;
